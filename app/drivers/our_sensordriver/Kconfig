@@ -1,0 +1,7 @@
+config OUR_SENSORDRIVER
+	bool "LED Sensor Driver Example"
+	default y
+	depends on GPIO
+	# depends on DT_HAS_OUR_SENSORDRIVER_ENABLED
+	# help
+	# 	Enable the custom Driver

@@ -82,4 +82,4 @@ config LED_SUBSYSTEM
 endmenu
 
 source "Kconfig.zephyr"
-
+rsource "drivers/our_sensordriver/Kconfig"

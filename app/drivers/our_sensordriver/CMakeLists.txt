@@ -1,0 +1,5 @@
+if(CONFIG_OUR_SENSORDRIVER)
+	# zephyr_library()
+	# zephyr_library_sources(our_sensordriver.c)
+	target_sources( app PRIVATE our_sensordriver.c)
+endif()

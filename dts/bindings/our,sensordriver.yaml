@@ -1,0 +1,9 @@
+description: IOMICO sensor example
+compatible: "our,sensordriver"
+include: base.yaml
+
+properties:
+  gpios:
+    type: phandle-array
+    required: true
+    description: GPIO that drives the LED

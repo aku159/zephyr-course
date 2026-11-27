@@ -1,6 +1,7 @@
 / {
-	aliases {
-		app-led = &green_led;	   //by node label
-		app-led = "/leds/led_1";   //by path
+	our_sensordriver0: our_sensordriver {
+		compatible = "our,sensordriver";
+		gpios = <&gpio4 19 GPIO_ACTIVE_LOW>;
+		status = "okay";
 	};
 };
