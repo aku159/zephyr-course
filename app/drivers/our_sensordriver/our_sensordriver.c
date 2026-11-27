@@ -2,11 +2,22 @@
 #include <zephyr/drivers/sensor.h>
 #include <zephyr/drivers/gpio.h>
 
+#include "our_sensordriver.h"
+
 #define DT_DRV_COMPAT our_sensordriver
 // #define LED_SENSOR_NODE DT_PATH(our_sensordriver)
 #define LED_SENSOR_NODE  DT_NODELABEL(our_sensordriver0)
 // #define LED_SENSOR_NODE  DT_NODELABEL(our_sensordriver0)
 LOG_MODULE_REGISTER(our_sensordriver, LOG_LEVEL_INF );
+
+struct our_sensordriver_data
+{
+    uint32_t sample_interval_ms;
+    struct k_mutex lock;
+};
+
+struct our_sensordriver_data led_data;
+
 
 struct our_sensor_led_cfg{
 	struct gpio_dt_spec gpio_led_cfg;
@@ -24,6 +35,64 @@ static const struct our_sensor_led_cfg led_config =
 											 gpios, 0),
 };
 
+int our_sensordriver_set_sample_interval(
+    const struct device *dev,
+    uint32_t interval_ms)
+{
+    struct our_sensordriver_data *data;
+
+    if (dev == NULL)
+    {
+        return -EINVAL;
+    }
+
+    if (!device_is_ready(dev))
+    {
+        return -ENODEV;
+    }
+
+    if ((interval_ms < 100U) || (interval_ms > 5000U))
+    {
+        return -EINVAL;
+    }
+
+    data = dev->data;
+
+    k_mutex_lock(&data->lock, K_FOREVER);
+
+    data->sample_interval_ms = interval_ms;
+
+    k_mutex_unlock(&data->lock);
+
+    return 0;
+}
+
+int our_sensordriver_get_sample_interval(
+    const struct device *dev,
+    uint32_t *interval_ms)
+{
+    struct our_sensordriver_data *data;
+
+    if ((dev == NULL) || (interval_ms == NULL))
+    {
+        return -EINVAL;
+    }
+
+    if (!device_is_ready(dev))
+    {
+        return -ENODEV;
+    }
+
+    data = dev->data;
+
+    k_mutex_lock(&data->lock, K_FOREVER);
+
+    *interval_ms = data->sample_interval_ms;
+
+    k_mutex_unlock(&data->lock);
+
+    return 0;
+}
 
 static int our_sensordriver_channel_get( const struct device *dev,
 										 enum sensor_channel chan,
@@ -141,4 +210,5 @@ static int init ( const struct device *dev )
  return 0;
 }
 
-DEVICE_DT_INST_DEFINE( 0, init, NULL, NULL, &led_config, POST_KERNEL, 80, &api_lect5_tut)
+// DEVICE_DT_INST_DEFINE( 0, init, NULL, NULL, &led_config, POST_KERNEL, 80, &api_lect5_tut)
+DEVICE_DT_INST_DEFINE( 0, init, NULL, &led_data, &led_config, POST_KERNEL, 80, &api_lect5_tut)

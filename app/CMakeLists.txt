@@ -7,3 +7,4 @@ project(my_zephyr_app)
 
 target_sources(app PRIVATE src/main.cpp)
 add_subdirectory(drivers/our_sensordriver)
+include_directories(drivers/our_sensordriver)

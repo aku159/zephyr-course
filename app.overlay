@@ -1,0 +1,6 @@
+/ {
+	aliases {
+		app-led = &green_led;	   //by node label
+		bkapp-led = "/leds/led_2";   //by path
+	};
+};
