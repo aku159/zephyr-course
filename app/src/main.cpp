@@ -96,12 +96,12 @@ int main(void)
 
             if (ret != 0)
             {
-                printk("Setter failed: %d\n", ret);
+                // printk("Setter failed: %d\n", ret);
                 return ret;
             }
             else
             {
-                printk("Setter Success : %d\n", ret);
+                // printk("Setter Success : %d\n", ret);
 
                 interval_ms = 0U;
                 ret = our_sensordriver_get_sample_interval(
@@ -110,19 +110,20 @@ int main(void)
 
                 if (ret != 0)
                 {
-                    printk("Getter failed: %d\n", ret);
+                    // printk("Getter failed: %d\n", ret);
                     return ret;
                 }
                 else
                 {
-                    printk("Getter Success : interval: %u ms\n",
-                                    (unsigned int)interval_ms);
+                    // printk("Getter Success : interval: %u ms\n",
+                                    // (unsigned int)interval_ms);
                 }
             } 
 
         }
 
-        k_msleep(SLEEP_TIME_MS);
+        k_msleep(interval_ms);
+        // k_msleep(SLEEP_TIME_MS);
     }
     return 0;
 }

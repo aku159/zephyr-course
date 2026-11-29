@@ -1,7 +1,8 @@
 / {
 	our_sensordriver0: our_sensordriver {
 		compatible = "our,sensordriver";
-		gpios = <&gpio4 19 GPIO_ACTIVE_LOW>;
+		// gpios = <&gpio4 19 GPIO_ACTIVE_LOW>;
+		gpios = <&gpio4 17 GPIO_ACTIVE_LOW>;
 		status = "okay";
 	};
 };
