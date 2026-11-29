@@ -102,23 +102,26 @@ static int our_sensordriver_channel_get( const struct device *dev,
 	const struct our_sensor_led_cfg * led_cfg = dev->config;
 	
 	int ret = gpio_pin_get_dt ( &led_cfg->gpio_led_cfg );
+	val->val1 = ret;
 	
 	if ( !ret )
 	{
-		printk("LED OFF \n ");
+		// printk("LED OFF \n ");
 	}
 	else
 	{
-		printk("LED ON \n");
+		// printk("LED ON \n");
 
 		if ( gpio_pin_set_dt( &led_cfg->gpio_led_cfg, 0 ) )
 		{
-			printk("sensor driver channel get failed \n");
+			
+			// printk("sensor driver channel get failed \n");
 			return 1;
 		}
 		else
 		{
-			printk(" LED Set OFF \n");
+			val->val2 = 0;
+			// printk(" LED Set OFF \n");
 		}
 	
 	}
@@ -139,7 +142,7 @@ static int our_sensordriver_channel_fetch(const struct device *dev,
 	}
 	else
 	{
-		printk("sensor driver fetch success \n");
+		// printk("sensor driver fetch success \n");
 	}
 	
 	return 0;
@@ -168,42 +171,42 @@ static int init ( const struct device *dev )
 	{
 		const struct device *ldev = led_cfg->gpio_led_cfg.port;
 
-		printk("name=%s initialized=%d init_res=%d\n",
-       				ldev->name,
-       				(int)ldev->state->initialized,
-       				(int)ldev->state->init_res);
-		printk("Device failed to initialize \n");
+		// printk("name=%s initialized=%d init_res=%d\n",
+       				// ldev->name,
+       				// (int)ldev->state->initialized,
+       				// (int)ldev->state->init_res);
+		// printk("Device failed to initialize \n");
 		return 1;
 	}
 	else
 	{
 		const struct device *ldev = led_cfg->gpio_led_cfg.port;
 
-		printk("name=%s initialized=%d init_res=%d\n",
-       				ldev->name,
-       				(int)ldev->state->initialized,
-       				(int)ldev->state->init_res);
-		printk("Device initialized \n");
-		LOG_INF(" Device Driver Init Step1 Success  \n");
+		// printk("name=%s initialized=%d init_res=%d\n",
+       				// ldev->name,
+       				// (int)ldev->state->initialized,
+       				// (int)ldev->state->init_res);
+		// printk("Device initialized \n");
+		// LOG_INF(" Device Driver Init Step1 Success  \n");
 	}
 
 	if( !gpio_pin_configure_dt( &led_cfg->gpio_led_cfg, GPIO_OUTPUT_ACTIVE) )
 	{
-		printk("LED Configuration SUCCESS \n");
+		// printk("LED Configuration SUCCESS \n");
 	}
 	else
 	{
-		LOG_INF(" Device Driver Init Step2 FAILED  \n");
+		// LOG_INF(" Device Driver Init Step2 FAILED  \n");
 		return 1;
 	}
 
 	if ( !gpio_pin_set_dt( &led_cfg->gpio_led_cfg, 0 ) )
 	{
-		printk("LED Initialization SUCCESS \n");		
+		// printk("LED Initialization SUCCESS \n");		
 	}
 	else
 	{
-		LOG_INF(" Device Driver Init Step3 FAILED  \n");
+		// LOG_INF(" Device Driver Init Step3 FAILED  \n");
 		return 1;
 	}
 
