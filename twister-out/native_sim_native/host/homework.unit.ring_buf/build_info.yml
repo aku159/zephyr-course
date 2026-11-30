@@ -1,0 +1,45 @@
+cmake:
+  application:
+    configuration-dir: '/home/bun/zep_prj/zephyr-course/tests/ring_buf'
+    source-dir: '/home/bun/zep_prj/zephyr-course/tests/ring_buf'
+  board:
+    name: 'native_sim'
+    path:
+     - '/home/bun/zep_prj/deps/zephyr/boards/native/native_sim'
+    qualifiers: 'native'
+    revision: ''
+  devicetree:
+    bindings-dirs:
+     - '/home/bun/zep_prj/deps/zephyr/dts/bindings'
+    files:
+     - '/home/bun/zep_prj/deps/zephyr/boards/native/native_sim/native_sim.dts'
+    include-dirs:
+     - '/home/bun/zep_prj/deps/modules/hal/nxp/dts'
+     - '/home/bun/zep_prj/deps/zephyr/include'
+     - '/home/bun/zep_prj/deps/zephyr/include/zephyr'
+     - '/home/bun/zep_prj/deps/zephyr/dts/common'
+     - '/home/bun/zep_prj/deps/zephyr/dts/vendor'
+     - '/home/bun/zep_prj/deps/zephyr/dts/rx'
+     - '/home/bun/zep_prj/deps/zephyr/dts/x86'
+     - '/home/bun/zep_prj/deps/zephyr/dts/xtensa'
+     - '/home/bun/zep_prj/deps/zephyr/dts/sparc'
+     - '/home/bun/zep_prj/deps/zephyr/dts/riscv'
+     - '/home/bun/zep_prj/deps/zephyr/dts/posix'
+     - '/home/bun/zep_prj/deps/zephyr/dts/arm64'
+     - '/home/bun/zep_prj/deps/zephyr/dts/arm'
+     - '/home/bun/zep_prj/deps/zephyr/dts/arc'
+     - '/home/bun/zep_prj/deps/zephyr/dts'
+  kconfig:
+    files:
+     - '/home/bun/zep_prj/deps/zephyr/boards/native/native_sim/native_sim_defconfig'
+     - '/home/bun/zep_prj/zephyr-course/tests/ring_buf/prj.conf'
+     - '/home/bun/zep_prj/zephyr-course/twister-out/native_sim_native/host/homework.unit.ring_buf/zephyr/misc/generated/extra_kconfig_options.conf'
+    user-files:
+     - '/home/bun/zep_prj/zephyr-course/tests/ring_buf/prj.conf'
+  toolchain:
+    name: 'host'
+    path: ''
+  zephyr:
+    version: '4.2.0'
+    zephyr-base: '/home/bun/zep_prj/deps/zephyr'
+version: '0.1.0'
