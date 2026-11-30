@@ -30,9 +30,12 @@ cmake:
      - '/home/bun/zep_prj/deps/zephyr/dts/arc'
      - '/home/bun/zep_prj/deps/zephyr/dts'
   kconfig:
+    extra-user-files:
+     - '/home/bun/zep_prj/zephyr-course/twister-out/native_sim_native/host/homework.unit.ring_buf/twister/testsuite_extra.conf'
     files:
      - '/home/bun/zep_prj/deps/zephyr/boards/native/native_sim/native_sim_defconfig'
      - '/home/bun/zep_prj/zephyr-course/tests/ring_buf/prj.conf'
+     - '/home/bun/zep_prj/zephyr-course/twister-out/native_sim_native/host/homework.unit.ring_buf/twister/testsuite_extra.conf'
      - '/home/bun/zep_prj/zephyr-course/twister-out/native_sim_native/host/homework.unit.ring_buf/zephyr/misc/generated/extra_kconfig_options.conf'
     user-files:
      - '/home/bun/zep_prj/zephyr-course/tests/ring_buf/prj.conf'
